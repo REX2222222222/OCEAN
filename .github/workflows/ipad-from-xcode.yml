@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
-          gh api "repos/$GITHUB_REPOSITORY/releases/483005264" --jq '.assets[] | [.id, .name] | @tsv' | while IFS=$'\t' read -r id name; do
+          gh api "repos/$GITHUB_REPOSITORY/releases/487441376" --jq '.assets[] | [.id, .name] | @tsv' | while IFS=$'\t' read -r id name; do
             gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "build/$name"
           done
           tr -d '\r' < build/SHA256SUMS.txt > build/SHA256SUMS-unix.txt
